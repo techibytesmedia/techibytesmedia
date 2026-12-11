@@ -22,6 +22,7 @@ declare(strict_types = 1);
 namespace App\Providers;
 
 use Illuminate\Http\Request;
+use App\Services\Blog\LocalBlog;
 use Illuminate\Http\RedirectResponse;
 use App\Support\ContactFormSpamLogger;
 use Illuminate\Support\ServiceProvider;
@@ -38,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ProjectScreenshotManagerContract::class, ProjectScreenshotManager::class);
+
+        // Posts are parsed once per request
+        $this->app->scoped(LocalBlog::class);
     }
 
     /**
