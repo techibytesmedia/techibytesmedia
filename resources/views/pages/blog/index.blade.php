@@ -2,7 +2,7 @@
 
 @php
     $siteUrl = rtrim((string) config('app.url'), '/');
-    $title = 'Blog — Web Development, Branding & Digital Marketing Insights | Techibytes Media';
+    $title = 'Blog — Web Development, Mobile App, SEO & Digital PR Guides | Techibytes Media';
     $canonical = $siteUrl.'/blog'.($page > 1 ? '?page='.$page : '');
     $blogId = StructuredData::url(route('blog', absolute: false)).'#blog';
 
@@ -12,10 +12,10 @@
         '@type' => 'Blog',
         '@id' => $blogId,
         'name' => 'Techibytes Media Blog',
-        'description' => 'Guides on web development, software, mobile apps, branding, SEO and media buying.',
+        'description' => 'In-depth guides on web development, mobile apps, SEO, guest posting and digital PR.',
         'url' => StructuredData::url(route('blog', absolute: false)),
         'publisher' => ['@id' => StructuredData::organizationId()],
-        'inLanguage' => 'en',
+        'inLanguage' => StructuredData::LANGUAGE,
         'blogPost' => collect($posts)->map(fn ($post): array => array_filter([
             '@type' => 'BlogPosting',
             '@id' => StructuredData::url(route('blog.show', $post->slug, absolute: false)).'#article',
@@ -29,7 +29,7 @@
 
 <x-layout
     :title="$page > 1 ? 'Blog — Page '.$page.' | Techibytes Media' : $title"
-    description="Practical guides on websites, software, mobile apps, branding, SEO and media buying from the Techibytes Media team in Seattle and Abuja."
+    description="In-depth, practical guides on website and app costs, SEO, guest posting and digital PR for businesses in the US, UK, Canada and Australia."
     :canonical="$canonical"
     page-type="CollectionPage"
     :breadcrumbs="$breadcrumbs"
@@ -57,7 +57,7 @@
                 Ideas that help brands <span class="text-accent">grow online.</span>
             </h1>
             <p class="reveal mt-8 max-w-xl text-lg leading-relaxed text-muted" style="--reveal-delay: .2s">
-                Practical guides on websites, software, apps, branding, SEO and media from the people who build them.
+                In-depth guides on websites, mobile apps, SEO, guest posting and digital PR from the people who do the work.
             </p>
         </div>
     </section>
@@ -78,9 +78,9 @@
                     </p>
                 </div>
             @else
-                <div class="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+                <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     @foreach ($posts as $post)
-                        <article data-testid="blog-card" class="group reveal flex flex-col" style="--reveal-delay: {{ ($loop->index % 3) * 0.08 }}s">
+                        <article data-testid="blog-card" class="group reveal flex flex-col" style="--reveal-delay: {{ ($loop->index % 4) * 0.08 }}s">
                             <a href="{{ route('blog.show', $post->slug) }}" class="block">
                                 <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-panel">
                                     @if ($post->imageUrl)
@@ -92,8 +92,8 @@
                                             class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
                                         >
                                     @else
-                                        <div aria-hidden="true" class="absolute inset-0 flex items-end bg-primary p-6">
-                                            <span class="font-display text-3xl font-extrabold leading-tight text-white/90">{{ \Illuminate\Support\Str::limit($post->title, 60) }}</span>
+                                        <div aria-hidden="true" class="absolute inset-0 flex items-end bg-primary p-5">
+                                            <span class="font-display text-xl font-extrabold leading-tight text-white/90">{{ \Illuminate\Support\Str::limit($post->title, 60) }}</span>
                                         </div>
                                     @endif
                                 </div>
@@ -103,15 +103,14 @@
                                     <span class="font-semibold text-accent">{{ $post->categories[0] }}</span>
                                     <span aria-hidden="true">&middot;</span>
                                 @endif
-                                <time datetime="{{ $post->publishedAt->toAtomString() }}">{{ $post->publishedAt->format('M j, Y') }}</time>
-                                <span aria-hidden="true">&middot;</span>
+                                {{-- Evergreen posts: no visible date (dates stay in the schema) --}}
                                 <span>{{ $post->readingMinutes() }} min read</span>
                             </div>
-                            <h2 class="mt-3 font-display text-2xl font-bold leading-snug transition-colors group-hover:text-accent">
+                            <h2 class="mt-3 font-display text-lg font-bold leading-snug transition-colors group-hover:text-accent">
                                 <a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a>
                             </h2>
                             @if ($post->excerpt !== '')
-                                <p class="mt-3 text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($post->excerpt, 180) }}</p>
+                                <p class="mt-3 text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($post->excerpt, 130) }}</p>
                             @endif
                         </article>
                     @endforeach

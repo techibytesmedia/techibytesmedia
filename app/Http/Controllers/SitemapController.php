@@ -21,11 +21,12 @@ namespace App\Http\Controllers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Response;
+use App\Services\Blog\LocalBlog;
 use App\Services\WordPress\WordPressBlog;
 
 class SitemapController extends Controller
 {
-    public function __invoke(WordPressBlog $blog): Response
+    public function __invoke(WordPressBlog $blog, LocalBlog $localBlog): Response
     {
         $site_url = mb_rtrim((string) config('app.url'), '/');
         $absolute = fn (string $path): string => $site_url . ('/' === $path ? '/' : '/' . mb_ltrim($path, '/'));
@@ -41,7 +42,18 @@ class SitemapController extends Controller
             $urls->push(['loc' => $absolute(route('portfolio.show', $project, absolute: false)), 'lastmod' => null]);
         }
 
+        foreach ($localBlog->all() as $post) {
+            $urls->push([
+                'loc' => $absolute(route('blog.show', $post->slug, absolute: false)),
+                'lastmod' => $post->modifiedAt->toDateString(),
+            ]);
+        }
+
         foreach ($blog->sitemapEntries() as $entry) {
+            if ($localBlog->exists($entry['slug'])) {
+                continue;
+            }
+
             $urls->push([
                 'loc' => $absolute(route('blog.show', $entry['slug'], absolute: false)),
                 'lastmod' => '' === $entry['modified'] ? null : CarbonImmutable::parse($entry['modified'], 'UTC')->toDateString(),

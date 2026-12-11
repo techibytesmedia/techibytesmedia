@@ -1,6 +1,6 @@
 <x-layout
-    title="Best Software Development Company in Abuja, Nigeria & Seattle | Techibytes Media"
-    description="Techibytes Media is the best software development company in Abuja, Nigeria, and Seattle. Expert web development, mobile app development, and digital marketing services."
+    title="Web Development, Mobile App & SEO Agency for US Businesses | Techibytes Media"
+    description="Techibytes Media builds websites and mobile apps, then grows them with SEO, guest posting and digital PR. Serving businesses across the US, UK, Canada and Australia."
 >
 
     {{-- Hero --}}
@@ -10,7 +10,7 @@
         <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
             <p class="reveal text-xs font-semibold uppercase tracking-[0.35em] text-accent">
                 <span class="sm:hidden">Digital Agency</span>
-                <span class="hidden sm:inline">Software &middot; Design &middot; Marketing &mdash; Abuja &times; Seattle</span>
+                <span class="hidden sm:inline">Web &middot; Mobile &middot; SEO &middot; PR &mdash; Seattle &times; Abuja</span>
             </p>
 
             <h1 class="reveal mt-6 max-w-5xl font-display text-[clamp(2.75rem,8vw,6.5rem)] font-extrabold leading-[0.98] tracking-tight" style="--reveal-delay: .1s">
@@ -21,8 +21,9 @@
 
             <div class="reveal mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" style="--reveal-delay: .2s">
                 <p class="max-w-md text-lg leading-relaxed text-muted">
-                    Techibytes Media is a full-service software development and digital marketing agency.
-                    We design, engineer and grow the products behind ambitious brands across two continents.
+                    Techibytes Media is a web development, mobile app and SEO agency.
+                    We build websites and apps for businesses across the US, UK, Canada and Australia,
+                    then grow them with search, guest posting and digital PR.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4">
@@ -124,7 +125,7 @@
     <div class="overflow-hidden border-y border-primary/40 bg-primary py-3 text-white">
         <div class="flex w-max animate-marquee gap-8 whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide">
             @for ($i = 0; $i < 2; $i++)
-                @foreach (['Web Development', 'Mobile Apps', 'UI/UX Design', 'Digital Marketing', 'SEO', 'Branding & Graphics'] as $item)
+                @foreach (['Web Development', 'Mobile App Development', 'SEO Services', 'Guest Posting', 'Digital PR', 'Media Buying'] as $item)
                     <span>{{ $item }}</span><span aria-hidden="true">&#10022;</span>
                 @endforeach
             @endfor
@@ -146,8 +147,9 @@
                 </h2>
                 <div class="reveal mt-10 grid gap-8 sm:grid-cols-2" style="--reveal-delay: .15s">
                     <p class="leading-relaxed text-muted">
-                        Founded in Abuja in 2020, Techibytes Media has grown into a two-continent team
-                        serving startups, SMEs and public organisations. From first sketch to launch day,
+                        Founded in 2020 by two co-founders with over 15 years of combined expertise and
+                        experience, Techibytes Media has grown into a two-continent team serving startups,
+                        small businesses and public organizations. From first sketch to launch day,
                         one team owns the whole journey.
                     </p>
                     <p class="leading-relaxed text-muted">
@@ -175,13 +177,10 @@
 
             <div class="divide-y divide-line border-y border-line">
                 @foreach ([
-                    ['no' => '01', 'title' => 'Web Development', 'desc' => 'Fast, secure, search-friendly websites and custom website design that turns visitors into customers.', 'tags' => 'Laravel · React · WordPress', 'url' => route('services.show', 'web-development')],
-                    ['no' => '02', 'title' => 'Software Development', 'desc' => 'Custom software and web apps: SaaS products, portals, dashboards and integrations.', 'tags' => 'Web apps · SaaS · APIs', 'url' => route('services.show', 'software-development')],
-                    ['no' => '03', 'title' => 'Mobile App Development', 'desc' => 'Native-quality iOS and Android apps that users keep coming back to.', 'tags' => 'iOS · Android · Cross-platform', 'url' => route('services.show', 'mobile-app-development')],
-                    ['no' => '04', 'title' => 'Brand Strategy', 'desc' => 'Positioning, messaging and identity that make your business the obvious choice.', 'tags' => 'Positioning · Messaging', 'url' => route('services.show', 'brand-strategy')],
-                    ['no' => '05', 'title' => 'Media & Advertising', 'desc' => 'Media buying and digital marketing across search, social and publications that turn spend into revenue.', 'tags' => 'Paid search · Social · PR', 'url' => route('services.show', 'media-ad')],
-                    ['no' => '06', 'title' => 'SEO', 'desc' => 'Technical, local and content SEO that puts your brand on page one and keeps it there.', 'tags' => 'Technical SEO · Local SEO', 'url' => route('services.show', 'seo')],
-                    ['no' => '07', 'title' => 'Graphic Design & Branding', 'desc' => 'Identities, graphics and campaign visuals that make brands unmistakable.', 'tags' => 'Identity · Print · Motion', 'url' => route('graphics')],
+                    ['no' => '01', 'title' => 'Software Development', 'desc' => 'Custom software and web apps: SaaS products, portals, dashboards and integrations.', 'tags' => 'Web apps · SaaS · APIs', 'url' => route('services.show', 'software-development')],
+                    ['no' => '02', 'title' => 'Mobile App Development', 'desc' => 'Native-quality iOS and Android apps that users keep coming back to.', 'tags' => 'iOS · Android · Cross-platform', 'url' => route('services.show', 'mobile-app-development')],
+                    ['no' => '03', 'title' => 'SEO', 'desc' => 'Technical, local and content SEO that puts your brand on page one and keeps it there.', 'tags' => 'Technical SEO · Local SEO', 'url' => route('services.show', 'seo')],
+                    ['no' => '04', 'title' => 'Media & PR/Advertising', 'desc' => 'Media buying, PR and digital marketing across search, social and publications that turn spend into revenue.', 'tags' => 'Paid search · Social · PR', 'url' => route('services.show', 'media-ad')],
                 ] as $service)
                     <a href="{{ $service['url'] }}" class="group reveal grid gap-3 py-8 transition-colors sm:grid-cols-12 sm:items-center sm:gap-6">
                         <span class="font-display text-sm font-bold text-muted sm:col-span-1">{{ $service['no'] }}</span>

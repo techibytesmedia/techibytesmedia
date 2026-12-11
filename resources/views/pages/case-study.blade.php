@@ -25,7 +25,7 @@
         'url' => $pageUrl,
         'image' => $imageUrl,
         'genre' => 'Case study',
-        'inLanguage' => 'en',
+        'inLanguage' => StructuredData::LANGUAGE,
         'creator' => ['@id' => StructuredData::organizationId()],
         'publisher' => ['@id' => StructuredData::organizationId()],
         'mainEntityOfPage' => ['@id' => $pageUrl.'#webpage'],

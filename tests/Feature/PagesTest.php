@@ -86,7 +86,7 @@ test('the home hero eyebrow shortens to two words on mobile', function (): void 
     $this->get(route('home'))
         ->assertSuccessful()
         ->assertSee('<span class="sm:hidden">Digital Agency</span>', false)
-        ->assertSee('<span class="hidden sm:inline">Software &middot; Design &middot; Marketing &mdash; Abuja &times; Seattle</span>', false);
+        ->assertSee('<span class="hidden sm:inline">Web &middot; Mobile &middot; SEO &middot; PR &mdash; Seattle &times; Abuja</span>', false);
 });
 
 test('the mobile menu carries the grid-box background when expanded', function (): void {

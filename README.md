@@ -93,7 +93,11 @@ This starts the Laravel development server, queue listener, and Vite development
 php artisan test --compact
 ```
 
-### 5. Connect the WordPress Blog (optional)
+### 5. Blog posts
+
+Long-form guides live as Markdown files in `resources/content/blog/`; each file becomes `/blog/{file-name}`. The front matter fields and the `[[target|text]]` link syntax (including `blog:{slug}` links between posts) are documented in `config/blog.php`. Keep posts evergreen: no years in titles or headings (a test enforces this).
+
+### 6. Connect the WordPress Blog (optional)
 
 Blog posts are written in WordPress and read through its REST API. Set these in `.env`:
 

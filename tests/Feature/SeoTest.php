@@ -79,6 +79,10 @@ test('sitemap lists every indexable public page', function (): void {
         $paths[] = "/portfolio/{$project}";
     }
 
+    foreach (app(App\Services\Blog\LocalBlog::class)->all() as $post) {
+        $paths[] = "/blog/{$post->slug}";
+    }
+
     foreach ($paths as $path) {
         $response->assertSee('<loc>https://techibytesmedia.test' . $path . '</loc>', false);
     }

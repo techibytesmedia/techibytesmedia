@@ -5,11 +5,11 @@
     $breadcrumbs = [['name' => 'Services', 'url' => route('services')]];
 
     $faqs = [
-        ['q' => 'How much does a project cost?', 'a' => 'It depends on scope. Marketing websites typically start smaller, while custom apps and platforms are quoted after a discovery call. Every project gets a fixed, itemised proposal before we begin — no surprise invoices.'],
+        ['q' => 'How much does a project cost?', 'a' => 'It depends on scope. Marketing websites typically start smaller, while custom apps and platforms are quoted after a discovery call. Every project gets a fixed, itemized proposal before we begin — no surprise invoices.'],
         ['q' => 'How long does a typical project take?', 'a' => 'A marketing website usually ships in 3–6 weeks. Mobile apps and custom platforms typically run 2–4 months depending on complexity. We work in weekly milestones so you always see progress.'],
-        ['q' => 'Do you work with clients outside Nigeria and the US?', 'a' => 'Yes. With teams in Abuja and Seattle we already work across time zones daily, and we serve clients wherever they are.'],
+        ['q' => 'Do you work with clients outside the US?', 'a' => 'Yes. Most of our clients are in the United States, and we also work with businesses in the UK, Canada and Australia. With teams in Seattle and Abuja we work across time zones daily and schedule meetings in yours.'],
         ['q' => 'Do you offer support after launch?', 'a' => 'Every build includes a post-launch support window, and most clients continue on a monthly care plan covering updates, security, backups and small improvements.'],
-        ['q' => 'Can you take over an existing website or app?', 'a' => 'Absolutely. We start with a technical audit, stabilise what is there, then agree a roadmap for improvements — no forced rebuilds unless the foundations genuinely require it.'],
+        ['q' => 'Can you take over an existing website or app?', 'a' => 'Absolutely. We start with a technical audit, stabilize what is there, then agree a roadmap for improvements — no forced rebuilds unless the foundations genuinely require it.'],
     ];
 
     $serviceList = collect(config('service-pages.items', []))
@@ -25,8 +25,8 @@
 @endphp
 
 <x-layout
-    title="Our Services — Web, Mobile, Design & Marketing | Techibytes Media"
-    description="Web development, mobile app development, UI/UX design, digital marketing, SEO and branding services from Techibytes Media in Abuja, Nigeria and Seattle, USA."
+    title="Services — Web Development, Mobile Apps, SEO & Digital PR | Techibytes Media"
+    description="Web development, mobile app development, SEO services, guest posting and digital PR for businesses in the US, UK, Canada and Australia. Fixed quotes, senior team."
     page-type="CollectionPage"
     :breadcrumbs="$breadcrumbs"
     :schema="$schema"
@@ -70,7 +70,7 @@
                     'lead' => 'Software shaped around how you work.',
                     'body' => 'Custom software development and web app development for growing businesses: SaaS products, customer portals, internal tools and the integrations that connect them.',
                     'tech' => ['Laravel', 'Node.js', 'TypeScript', 'React', 'PostgreSQL', 'Redis', 'AWS', 'And many more'],
-                    'items' => ['Web app development', 'SaaS product development', 'Internal tools & dashboards', 'API development & integrations', 'Fintech & payment systems', 'Maintenance & modernisation'],
+                    'items' => ['Web app development', 'SaaS product development', 'Internal tools & dashboards', 'API development & integrations', 'Fintech & payment systems', 'Maintenance & modernization'],
                 ],
                 [
                     'no' => '03',

@@ -107,8 +107,8 @@ return [
         'services' => ['web-development'],
         'overview' => 'Build Nigeria Initiative is a non-profit that helps young Nigerians develop innovative and creative digital skills.',
         'challenge' => 'The initiative needed a platform that explains its mission to young people, partners and supporters, and connects youth with training, resources and opportunities.',
-        'solution' => 'We built a [[web-development|non-profit website]] that presents the initiative\'s programmes, resources and opportunities in a clear structure for both young learners and supporters.',
-        'deliverables' => ['Non-profit website', 'Programme and resource pages', 'Supporter information'],
+        'solution' => 'We built a [[web-development|non-profit website]] that presents the initiative\'s programs, resources and opportunities in a clear structure for both young learners and supporters.',
+        'deliverables' => ['Non-profit website', 'Program and resource pages', 'Supporter information'],
         'testimonial' => null,
     ],
 
@@ -119,6 +119,16 @@ return [
         'challenge' => 'Constituents, journalists and partners needed one credible place to learn about the senator\'s biography, legislative work and projects across the district.',
         'solution' => 'We built an [[web-development|official public service platform]] presenting the senator\'s record, legislative agenda, projects and updates in a structured, easy-to-navigate format.',
         'deliverables' => ['Official website', 'Biography and legislative pages', 'Projects and updates'],
+        'testimonial' => null,
+    ],
+
+    'paycheqqe' => [
+        'location' => 'Nigeria',
+        'services' => ['web-development', 'seo'],
+        'overview' => 'PayCheqqe is a crypto exchange service that lets people in Nigeria sell USDT, Bitcoin and Ethereum for naira, or swap between coins, with fast payouts to their bank account.',
+        'challenge' => 'Crypto users compare rates across several exchanges before they trade, and they only trust services that are transparent about prices. PayCheqqe needed a site that shows live rates up front, explains each step plainly and ranks for the searches people make when they want to sell crypto in their city.',
+        'solution' => 'We redesigned and rebuilt the PayCheqqe [[web-development|website]] around live exchange rates pulled from several market sources, with dedicated pages for selling and swapping each coin and a single, clear route to start a trade. Our [[seo|SEO team]] added city pages for major Nigerian cities, rate pages for each coin and in-depth guides, all connected with internal links and structured data so the site can compete in search.',
+        'deliverables' => ['Website redesign and development', 'Live crypto rate pages', 'City and guide pages for SEO'],
         'testimonial' => null,
     ],
 ];

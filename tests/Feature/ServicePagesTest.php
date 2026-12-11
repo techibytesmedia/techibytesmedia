@@ -45,7 +45,7 @@ test('each service has its own page targeting its search terms', function (strin
     'software development' => ['software-development', '/services/software-development', ['custom software development', 'web app development']],
     'mobile apps' => ['mobile-app-development', '/services/mobile-app-development', ['mobile app developers']],
     'brand strategy' => ['brand-strategy', '/services/brand-strategy', ['brand strategy agency', 'branding agency']],
-    'media' => ['media-ad', '/services/media-ad', ['media agency', 'media ad agency', 'digital marketing agency', 'media buying agency', 'media buying']],
+    'media' => ['media-ad', '/services/media-ad', ['media agency', 'media ad agency', 'digital marketing agency', 'media buying agency', 'guest posting', 'digital pr']],
     'seo' => ['seo', '/services/seo', ['seo services']],
 ]);
 

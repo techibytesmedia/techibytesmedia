@@ -22,48 +22,94 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Contracts\View\View;
+use App\Services\Blog\LocalBlog;
+use App\Services\WordPress\BlogPost;
 use App\Services\WordPress\WordPressBlog;
 use App\Services\WordPress\WordPressUnavailableException;
 
 class BlogController extends Controller
 {
-    public function __construct(private readonly WordPressBlog $blog) {}
+    public function __construct(
+        private readonly WordPressBlog $blog,
+        private readonly LocalBlog $localBlog,
+    ) {}
 
+    /**
+     * Posts from this repository and from WordPress, newest first.
+     *
+     * Without WordPress, repository posts are paginated on their own. With
+     * WordPress, they are listed on page 1 alongside its first page, and
+     * later pages follow WordPress's own pagination.
+     */
     public function index(Request $request): View
     {
         $page = max(1, (int) $request->query('page', '1'));
+        $localPosts = $this->localBlog->all();
         $unavailable = false;
 
-        try {
-            $result = $this->blog->posts($page);
-        } catch (WordPressUnavailableException $exception) {
-            report($exception);
-            $result = ['posts' => [], 'total_pages' => 0];
-            $unavailable = true;
+        if ($this->blog->isConfigured()) {
+            try {
+                $result = $this->blog->posts($page);
+            } catch (WordPressUnavailableException $exception) {
+                report($exception);
+                $result = ['posts' => [], 'total_pages' => 0];
+                $unavailable = true;
+            }
+
+            $posts = $result['posts'];
+            $totalPages = max(1 === $page && [] !== $localPosts ? 1 : 0, $result['total_pages']);
+
+            if (1 === $page) {
+                $posts = collect($localPosts)
+                    ->merge($posts)
+                    ->unique('slug')
+                    ->sortByDesc(fn (BlogPost $post): int => $post->publishedAt->getTimestamp())
+                    ->values()
+                    ->all();
+            }
+        } else {
+            $perPage = max(1, (int) config('blog.per_page', 9));
+            $posts = array_slice($localPosts, ($page - 1) * $perPage, $perPage);
+            $totalPages = (int) ceil(count($localPosts) / $perPage);
         }
 
-        abort_if($page > 1 && [] === $result['posts'] && ! $unavailable, 404);
+        // Only show the "blog is down" notice when there is nothing else to read
+        $unavailable = $unavailable && [] === $posts;
+
+        abort_if($page > 1 && [] === $posts && ! $unavailable, 404);
 
         return view('pages.blog.index', [
-            'posts' => $result['posts'],
+            'posts' => $posts,
             'page' => $page,
-            'totalPages' => $result['total_pages'],
+            'totalPages' => $totalPages,
             'unavailable' => $unavailable,
         ]);
     }
 
     public function show(string $slug): View
     {
-        try {
-            $post = $this->blog->post($slug);
-        } catch (WordPressUnavailableException $exception) {
-            report($exception);
-            abort(503, 'The blog is temporarily unavailable. Please try again shortly.');
+        $post = $this->localBlog->post($slug);
+
+        if (null === $post) {
+            try {
+                $post = $this->blog->post($slug);
+            } catch (WordPressUnavailableException $exception) {
+                report($exception);
+                abort(503, 'The blog is temporarily unavailable. Please try again shortly.');
+            }
         }
 
         abort_if(null === $post, 404);
 
-        return view('pages.blog.show', ['post' => $post]);
+        return view('pages.blog.show', [
+            'post' => $post,
+            'morePosts' => collect($this->localBlog->all())
+                ->reject(fn (BlogPost $other): bool => $other->slug === $post->slug)
+                ->sortByDesc(fn (BlogPost $other): int => count(array_intersect($other->services, $post->services)))
+                ->take(3)
+                ->values()
+                ->all(),
+        ]);
     }
 
     /**

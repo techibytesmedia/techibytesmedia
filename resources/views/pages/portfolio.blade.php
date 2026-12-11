@@ -40,9 +40,9 @@
     {{-- Projects grid --}}
     <section class="border-t border-line">
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-            <div class="grid gap-x-6 gap-y-16 md:grid-cols-2">
+            <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (config('projects.items') as $projectKey => $project)
-                    <article @class(['group reveal', 'md:mt-20' => $loop->index % 2 === 1, 'md:-mt-20' => $loop->index % 2 === 0 && ! $loop->first])>
+                    <article class="group reveal" style="--reveal-delay: {{ ($loop->index % 3) * 0.08 }}s">
                         <a href="{{ route('portfolio.show', $projectKey) }}" class="block">
                             <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-panel">
                                 <img
@@ -55,7 +55,7 @@
                                     class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
                                 >
                                 <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
-                                <span class="absolute bottom-5 left-5 font-display text-6xl font-extrabold text-stroke opacity-60">
+                                <span class="absolute bottom-4 left-4 font-display text-4xl font-extrabold text-stroke opacity-60">
                                     {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                                 </span>
                             </div>
@@ -66,7 +66,7 @@
                                     </span>
                                     <p class="text-xs uppercase tracking-widest text-muted">{{ $project['tags'] }}</p>
                                 </div>
-                                <h2 class="mt-3 font-display text-xl font-bold transition-colors group-hover:text-accent sm:text-2xl">{{ $project['title'] }}</h2>
+                                <h2 class="mt-3 font-display text-lg font-bold transition-colors group-hover:text-accent">{{ $project['title'] }}</h2>
                             </div>
                             <p class="mt-2 text-sm text-muted"><span class="text-accent">&#10022;</span> {{ $project['result'] }}</p>
                             <p class="mt-4 text-sm font-semibold text-bone transition-colors group-hover:text-accent">Read the case study &rarr;</p>

@@ -8,7 +8,7 @@
     ];
 
     $designServices = [
-        ['title' => 'Logo & Brand Identity', 'desc' => 'Distinctive logos, colour systems, typography and practical brand guidelines that keep your identity consistent.'],
+        ['title' => 'Logo & Brand Identity', 'desc' => 'Distinctive logos, color systems, typography and practical brand guidelines that keep your identity consistent.'],
         ['title' => 'Social Media Creative', 'desc' => 'On-brand social posts, covers, carousels and advertising assets designed for the platforms you use.'],
         ['title' => 'Campaign Design', 'desc' => 'A unified visual direction for launches, events, promotions and marketing campaigns across every channel.'],
         ['title' => 'Print & Packaging', 'desc' => 'Business cards, brochures, flyers, signage, merchandise and packaging prepared for professional production.'],

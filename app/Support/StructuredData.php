@@ -30,6 +30,11 @@ namespace App\Support;
  */
 final class StructuredData
 {
+    /**
+     * The site is written in US English for a US-first audience.
+     */
+    public const string LANGUAGE = 'en-US';
+
     public static function siteUrl(): string
     {
         return mb_rtrim((string) config('app.url'), '/');
@@ -62,12 +67,30 @@ final class StructuredData
     public static function areasServed(): array
     {
         return [
+            ['@type' => 'Country', 'name' => 'United States', 'identifier' => 'US'],
             ['@type' => 'City', 'name' => 'Seattle', 'containedInPlace' => ['@type' => 'State', 'name' => 'Washington']],
             ['@type' => 'State', 'name' => 'Washington'],
             ['@type' => 'State', 'name' => 'Texas'],
-            ['@type' => 'Country', 'name' => 'United States'],
+            ['@type' => 'Country', 'name' => 'United Kingdom'],
+            ['@type' => 'Country', 'name' => 'Canada'],
+            ['@type' => 'Country', 'name' => 'Australia'],
             ['@type' => 'City', 'name' => 'Abuja'],
             ['@type' => 'Country', 'name' => 'Nigeria'],
+        ];
+    }
+
+    /**
+     * Who the site's services and guides are for: businesses in the US first,
+     * then the other English-speaking markets we serve.
+     *
+     * @return array<string, mixed>
+     */
+    public static function businessAudience(): array
+    {
+        return [
+            '@type' => 'BusinessAudience',
+            'audienceType' => 'Startups, small and medium-sized businesses, and organizations in the United States, United Kingdom, Canada and Australia',
+            'geographicArea' => ['@type' => 'Country', 'name' => 'United States', 'identifier' => 'US'],
         ];
     }
 
@@ -119,7 +142,7 @@ final class StructuredData
                 'caption' => 'Techibytes Media',
             ],
             'image' => ['@id' => $site . '/#logo'],
-            'description' => 'A web development, software development, branding, media and digital marketing agency serving businesses in Seattle, Texas and across the US, with a second team in Abuja, Nigeria.',
+            'description' => 'A web development, mobile app development, SEO and digital PR agency serving businesses across the United States from Seattle, plus clients in the UK, Canada and Australia, with a second team in Abuja, Nigeria.',
             'slogan' => 'We build digital products that move business forward.',
             'foundingDate' => '2020',
             'founder' => [
@@ -133,9 +156,9 @@ final class StructuredData
                     '@type' => 'ContactPoint',
                     'telephone' => '+2349031807262',
                     'email' => 'info@techibytesmedia.com',
-                    'contactType' => 'customer service',
-                    'areaServed' => ['US', 'NG'],
-                    'availableLanguage' => 'en',
+                    'contactType' => 'sales',
+                    'areaServed' => ['US', 'GB', 'CA', 'AU', 'NG'],
+                    'availableLanguage' => ['English'],
                     'url' => self::url(route('contact', absolute: false)),
                 ],
             ],
@@ -157,9 +180,12 @@ final class StructuredData
             ],
             'areaServed' => self::areasServed(),
             'knowsAbout' => [
-                'Web development', 'Custom website design', 'Custom software development', 'Web app development',
-                'Mobile app development', 'Brand strategy', 'Branding', 'Graphic design', 'Media buying',
-                'Digital marketing', 'Search engine optimization', 'Local SEO', 'UI/UX design',
+                'Web development', 'Custom website design', 'E-commerce development', 'WordPress development',
+                'Custom software development', 'Web app development', 'SaaS development',
+                'Mobile app development', 'iOS app development', 'Android app development', 'React Native', 'Flutter',
+                'Search engine optimization', 'Technical SEO', 'Local SEO', 'Content marketing',
+                'Guest posting', 'Digital PR', 'Publicity', 'Media buying', 'Digital marketing',
+                'Brand strategy', 'Branding', 'Graphic design', 'UI/UX design',
             ],
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
@@ -185,9 +211,9 @@ final class StructuredData
             '@id' => self::websiteId(),
             'url' => self::siteUrl() . '/',
             'name' => 'Techibytes Media',
-            'description' => 'Web development, software, mobile apps, branding, SEO and media services for businesses in the US and Nigeria.',
+            'description' => 'Web development, mobile app development, SEO, guest posting and digital PR for businesses in the United States, UK, Canada and Australia.',
             'publisher' => ['@id' => self::organizationId()],
-            'inLanguage' => 'en',
+            'inLanguage' => self::LANGUAGE,
         ];
     }
 
@@ -210,7 +236,7 @@ final class StructuredData
             'url' => $url,
             'name' => $name,
             'description' => $description,
-            'inLanguage' => 'en',
+            'inLanguage' => self::LANGUAGE,
             'isPartOf' => ['@id' => self::websiteId()],
             'publisher' => ['@id' => self::organizationId()],
         ];
@@ -289,7 +315,7 @@ final class StructuredData
             'provider' => ['@id' => self::organizationId()],
             'brand' => ['@id' => self::organizationId()],
             'areaServed' => self::areasServed(),
-            'audience' => ['@type' => 'BusinessAudience', 'audienceType' => 'Startups, small and medium businesses, and public organisations'],
+            'audience' => self::businessAudience(),
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
                 'name' => $name,

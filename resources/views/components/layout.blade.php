@@ -1,6 +1,6 @@
 @props([
-    'title' => 'Techibytes Media — Software Development & Digital Marketing Agency',
-    'description' => 'Techibytes Media is a software development and digital marketing agency in Abuja, Nigeria and Seattle, USA. Web development, mobile apps, UI/UX design, SEO and branding.',
+    'title' => 'Techibytes Media — Web Development, Mobile App, SEO & Digital PR Agency',
+    'description' => 'Techibytes Media is a web development, mobile app development, SEO and digital PR agency for businesses in the US, UK, Canada and Australia, with offices in Seattle and Abuja.',
     'canonical' => null,
     'image' => null,
     'type' => 'website',
@@ -52,7 +52,7 @@
 @endphp
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-US" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,6 +62,9 @@
     <meta name="author" content="Techibytes Media">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{{ $canonicalUrl }}">
+    {{-- One US-English version of every page: tell search engines it is for US readers and the default for everyone else --}}
+    <link rel="alternate" hreflang="en-us" href="{{ $canonicalUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
 
     <meta property="og:type" content="{{ $type }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
@@ -73,6 +76,7 @@
     <meta property="og:image:alt" content="Techibytes Media">
 
     <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:site" content="@techibytes_hq">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $socialImageUrl }}">

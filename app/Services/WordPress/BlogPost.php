@@ -29,6 +29,7 @@ final readonly class BlogPost
 {
     /**
      * @param  list<string>  $categories
+     * @param  list<string>  $services  service page keys this post is about (local posts only)
      */
     public function __construct(
         public string $slug,
@@ -43,6 +44,7 @@ final readonly class BlogPost
         public array $categories,
         public ?string $seoTitle,
         public ?string $seoDescription,
+        public array $services = [],
     ) {}
 
     /**
@@ -84,6 +86,42 @@ final readonly class BlogPost
         $words = str_word_count(self::plainText($this->content));
 
         return max(1, (int) ceil($words / 220));
+    }
+
+    /**
+     * The post's H2 headings as [id, text] pairs, for a table of contents.
+     * Only headings that carry an id attribute are included.
+     *
+     * @return list<array{id: string, text: string}>
+     */
+    public function headings(): array
+    {
+        preg_match_all('/<h2[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/h2>/s', $this->content, $matches, PREG_SET_ORDER);
+
+        return array_map(fn (array $match): array => [
+            'id' => $match[1],
+            'text' => self::plainText($match[2]),
+        ], $matches);
+    }
+
+    /**
+     * Question and answer pairs from the post's "Frequently asked questions"
+     * section: each H3 is a question and the paragraphs under it the answer.
+     *
+     * @return list<array{q: string, a: string}>
+     */
+    public function faqs(): array
+    {
+        if ( ! preg_match('/<h2[^>]*>\s*(?:frequently asked questions|faqs?)\s*<\/h2>(.*?)(?=<h2|\z)/is', $this->content, $section)) {
+            return [];
+        }
+
+        preg_match_all('/<h3[^>]*>(.*?)<\/h3>(.*?)(?=<h3|\z)/s', $section[1], $matches, PREG_SET_ORDER);
+
+        return array_values(array_filter(array_map(fn (array $match): array => [
+            'q' => self::plainText($match[1]),
+            'a' => self::plainText($match[2]),
+        ], $matches), fn (array $faq): bool => '' !== $faq['q'] && '' !== $faq['a']));
     }
 
     public function metaDescription(): string

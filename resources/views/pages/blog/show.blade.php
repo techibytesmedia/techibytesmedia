@@ -19,7 +19,8 @@
         'datePublished' => $post->publishedAt->toAtomString(),
         'dateModified' => $post->modifiedAt->toAtomString(),
         'image' => $post->imageUrl ? ['@type' => 'ImageObject', 'url' => $post->imageUrl] : null,
-        'author' => $post->author
+        // A named writer is a Person; posts by the team are credited to the company itself
+        'author' => $post->author && ! str_starts_with($post->author, 'Techibytes Media')
             ? ['@type' => 'Person', 'name' => $post->author, 'worksFor' => ['@id' => StructuredData::organizationId()]]
             : ['@id' => StructuredData::organizationId()],
         'publisher' => ['@id' => StructuredData::organizationId()],
@@ -27,22 +28,38 @@
         'keywords' => $post->categories !== [] ? implode(', ', $post->categories) : null,
         'wordCount' => str_word_count(strip_tags($post->content)),
         'timeRequired' => 'PT'.$post->readingMinutes().'M',
-        'inLanguage' => 'en',
+        'inLanguage' => StructuredData::LANGUAGE,
+        'audience' => StructuredData::businessAudience(),
+        'about' => $post->services !== []
+            ? collect($post->services)
+                ->filter(fn (string $service): bool => null !== config("service-pages.items.{$service}"))
+                ->map(fn (string $service): array => ['@id' => StructuredData::url(route('services.show', $service, absolute: false)).'#service'])
+                ->values()
+                ->all()
+            : null,
+        'isAccessibleForFree' => true,
+        'copyrightHolder' => ['@id' => StructuredData::organizationId()],
     ], fn (mixed $value): bool => null !== $value);
 
-    // Point readers to the services this article is about: match WordPress categories
-    // to service names, then fall back to the core services
+    $postFaqs = $post->faqs();
+    $postSchema = $postFaqs !== [] ? [$posting, StructuredData::faqPage($pageUrl, $postFaqs)] : [$posting];
+
+    // Point readers to the services this article is about: posts written in this
+    // repository name them; for WordPress posts, match categories to service names,
+    // then fall back to the core services
     $services = collect(config('service-pages.items', []));
     $categoryText = \Illuminate\Support\Str::lower(implode(' ', $post->categories).' '.$post->title);
-    $relatedServices = $services
-        ->filter(function (array $service) use ($categoryText): bool {
+    $relatedServices = $services->only($post->services)
+        ->union($services->filter(function (array $service) use ($categoryText): bool {
             $words = collect(preg_split('/[^a-z]+/', \Illuminate\Support\Str::lower($service['nav_label'].' '.$service['eyebrow'])))
                 ->reject(fn (string $word): bool => mb_strlen($word) < 3 || in_array($word, ['and', 'services', 'company', 'agency', 'development'], true));
 
             return $words->contains(fn (string $word): bool => str_contains($categoryText, $word));
-        })
-        ->union($services->only(['web-development', 'seo', 'media-ad']))
+        }))
+        ->union($services->only(['web-development', 'mobile-app-development', 'seo', 'media-ad']))
         ->take(3);
+
+    $headings = $post->headings();
 @endphp
 
 <x-layout
@@ -51,7 +68,7 @@
     :image="$post->imageUrl"
     type="article"
     :breadcrumbs="$breadcrumbs"
-    :schema="[$posting]"
+    :schema="$postSchema"
     :main-entity="$pageUrl.'#article'"
 >
     @push('head')
@@ -79,8 +96,7 @@
                         <span class="font-semibold text-bone">{{ $post->author }}</span>
                         <span aria-hidden="true">&middot;</span>
                     @endif
-                    <time datetime="{{ $post->publishedAt->toAtomString() }}">{{ $post->publishedAt->format('F j, Y') }}</time>
-                    <span aria-hidden="true">&middot;</span>
+                    {{-- Posts are evergreen, so no date is shown to readers; search engines still get the dates from the article metadata and schema --}}
                     <span>{{ $post->readingMinutes() }} min read</span>
                 </div>
             </div>
@@ -98,11 +114,44 @@
             </div>
         @endif
 
-        {{-- Post body is HTML written in WordPress --}}
+        @if (count($headings) >= 3)
+            <nav aria-label="In this article" data-testid="blog-toc" class="mx-auto mt-12 max-w-3xl px-5 sm:px-8">
+                <div class="rounded-2xl border border-line bg-panel p-7">
+                    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-muted">In this article</p>
+                    <ol class="mt-4 grid gap-2 text-sm sm:grid-cols-2 sm:gap-x-8">
+                        @foreach ($headings as $heading)
+                            <li><a href="#{{ $heading['id'] }}" class="text-bone/90 transition-colors hover:text-accent">{{ $heading['text'] }}</a></li>
+                        @endforeach
+                    </ol>
+                </div>
+            </nav>
+        @endif
+
+        {{-- Post body: Markdown from resources/content/blog, or HTML written in WordPress --}}
         <div data-testid="blog-content" class="blog-content mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
             {!! $post->content !!}
         </div>
     </article>
+
+    @if ($morePosts !== [])
+        <section class="border-t border-line">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-muted">Keep reading</p>
+                <h2 class="mt-4 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold">More guides from our team</h2>
+                <div class="mt-10 grid gap-6 md:grid-cols-3">
+                    @foreach ($morePosts as $morePost)
+                        <a href="{{ route('blog.show', $morePost->slug) }}" data-testid="more-post" class="group rounded-2xl border border-line bg-panel p-7 transition-colors hover:border-accent/50">
+                            @if ($morePost->categories !== [])
+                                <p class="text-xs font-semibold uppercase tracking-widest text-accent">{{ $morePost->categories[0] }}</p>
+                            @endif
+                            <h3 class="mt-3 font-display text-xl font-bold leading-snug transition-colors group-hover:text-accent">{{ $morePost->title }}</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($morePost->excerpt, 140) }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- Related services: links from the article to the matching service pages --}}
     <section class="border-t border-line bg-panel">

@@ -19,6 +19,7 @@ declare(strict_types = 1);
 
 namespace App\Support;
 
+use App\Services\Blog\LocalBlog;
 use Illuminate\Support\HtmlString;
 
 /**
@@ -28,12 +29,13 @@ use Illuminate\Support\HtmlString;
  *   - a service page key from config/service-pages.php, e.g. [[seo|SEO services]]
  *   - graphics, services, portfolio, blog or contact
  *   - portfolio:{project}, e.g. [[portfolio:topfreshcuts|a Des Moines barbershop]]
+ *   - blog:{slug}, a post in resources/content/blog, e.g. [[blog:website-cost|what a website costs]]
  *
  * Unknown targets render as plain text, so a typo never breaks a page.
  */
 final class InternalLinks
 {
-    private const string PATTERN = '/\[\[([a-z0-9:-]+)\|([^\]]+)\]\]/';
+    public const string PATTERN = '/\[\[([a-z0-9:-]+)\|([^\]]+)\]\]/';
 
     private const array PAGES = ['graphics', 'services', 'portfolio', 'blog', 'contact'];
 
@@ -73,6 +75,12 @@ final class InternalLinks
             $project = mb_substr($target, mb_strlen('portfolio:'));
 
             return null !== config("projects.items.{$project}") ? route('portfolio.show', $project) : null;
+        }
+
+        if (str_starts_with($target, 'blog:')) {
+            $slug = mb_substr($target, mb_strlen('blog:'));
+
+            return app(LocalBlog::class)->exists($slug) ? route('blog.show', $slug) : null;
         }
 
         if (in_array($target, self::PAGES, true)) {

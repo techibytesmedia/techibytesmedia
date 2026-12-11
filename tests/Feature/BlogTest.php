@@ -26,6 +26,8 @@ beforeEach(function (): void {
         'services.wordpress.url' => 'https://cms.example.com/',
         'services.wordpress.cache_seconds' => 600,
         'services.wordpress.webhook_secret' => 'webhook-secret',
+        // These tests cover WordPress on its own; repository posts are tested in LocalBlogTest
+        'blog.path' => storage_path('framework/testing/no-blog-posts'),
     ]);
 
     Http::preventStrayRequests();

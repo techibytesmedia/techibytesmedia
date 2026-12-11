@@ -109,5 +109,15 @@ return [
             'tags' => 'Web development · Public service',
             'result' => 'An official platform presenting the senator\'s public service record, legislative agenda and projects across Imo West.',
         ],
+        'paycheqqe' => [
+            'recent' => true,
+            'name' => 'PayCheqqe',
+            'title' => 'PayCheqqe — Crypto Exchange',
+            'url' => 'https://paycheqqe.com/',
+            'screenshot' => 'images/projects/paycheqqe-186057.jpg',
+            'sector' => 'Fintech & Crypto',
+            'tags' => 'Web development · SEO',
+            'result' => 'A crypto-to-naira exchange website with live rates, sell and swap guides and city pages that help users trade quickly and safely.',
+        ],
     ],
 ];
