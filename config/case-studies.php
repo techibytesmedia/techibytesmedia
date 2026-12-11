@@ -104,11 +104,11 @@ return [
 
     'ibuildinitiative' => [
         'location' => 'Abuja, Nigeria',
-        'services' => ['web-development'],
-        'overview' => 'Build Nigeria Initiative is a non-profit that helps young Nigerians develop innovative and creative digital skills.',
-        'challenge' => 'The initiative needed a platform that explains its mission to young people, partners and supporters, and connects youth with training, resources and opportunities.',
-        'solution' => 'We built a [[web-development|non-profit website]] that presents the initiative\'s programs, resources and opportunities in a clear structure for both young learners and supporters.',
-        'deliverables' => ['Non-profit website', 'Program and resource pages', 'Supporter information'],
+        'services' => ['web-development', 'seo'],
+        'overview' => 'Build Youth Education Initiative (Build Initiative) is a non-profit organization in Nigeria that gives young people in underserved communities digital skills, laptops and mentorship, reserving 80% of every place for women and girls.',
+        'challenge' => 'The old WordPress site was slow, hard to update and no longer told the initiative\'s story. Build Initiative needed a site that puts its women-first mission up front, shows real cohorts and hackathon results, makes it easy for young people to apply and gives sponsors and donors, including supporters in the United States, a clear way to give.',
+        'solution' => 'We rebuilt the [[web-development|website]] from the ground up as a fast static site, with program, impact and get-involved pages, a photo-led homepage and a dedicated fundraising page for US donors. A separate hackathon microsite covers each year\'s Female AI Hackathon, winners and a full photo gallery. Our [[seo|SEO team]] added a blog with in-depth articles, connected structured data and internal links between every page, so the initiative can be found by students, sponsors and donors searching online.',
+        'deliverables' => ['Website rebuild and design', 'Hackathon microsite and photo gallery', 'Blog, SEO and fundraising pages'],
         'testimonial' => null,
     ],
 

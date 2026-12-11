@@ -91,13 +91,13 @@ return [
         ],
         'ibuildinitiative' => [
             'recent' => true,
-            'name' => 'Build Nigeria Initiative',
-            'title' => 'Build Nigeria Initiative — Digital Skills Education',
+            'name' => 'Build Initiative',
+            'title' => 'Build Initiative — Youth, Women & Girls in Tech',
             'url' => 'https://ibuildinitiative.org/',
-            'screenshot' => 'images/projects/ibuildinitiative-798068.jpg',
+            'screenshot' => 'images/projects/ibuildinitiative-990281.jpg',
             'sector' => 'Education & Nonprofit',
-            'tags' => 'Web development · Digital skills',
-            'result' => 'A nonprofit platform connecting Nigerian youth with digital skills training, resources and career opportunities.',
+            'tags' => 'Web development · SEO · Fundraising',
+            'result' => 'A rebuilt non-profit website, hackathon microsite and blog that put women and girls in tech first and help supporters in Nigeria and the US donate.',
         ],
         'senator-osita-izunaso' => [
             'recent' => true,
